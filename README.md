@@ -196,31 +196,6 @@ For Laragon users, the application can also be accessed through the configured l
 | DNS Management | Cloudflare |
 | SSL Certificate | Let's Encrypt |
 
-## Development Roadmap
-
-- [x] Local development environment setup
-- [x] Laravel project initialization
-- [x] PostgreSQL database connection
-- [x] Livewire installation
-- [x] Tailwind CSS and Vite configuration
-- [ ] Database design
-- [ ] Admin authentication
-- [ ] Admin dashboard
-- [ ] Category management
-- [ ] Product management
-- [ ] Promotion management
-- [ ] Business settings
-- [ ] Delivery settings
-- [ ] Payment settings
-- [ ] Customer website
-- [ ] Shopping cart
-- [ ] Guest checkout
-- [ ] Order management
-- [ ] Order tracking
-- [ ] Sales reports
-- [ ] Security testing
-- [ ] Production deployment
-
 ## Project Status
 
 This project is currently under active development.
