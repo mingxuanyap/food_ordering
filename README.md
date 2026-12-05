@@ -1,59 +1,230 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+    <h1 align="center">🍽️ Food Ordering System</h1>
+    <p align="center">
+        A web-based food ordering and management system.
+    </p>
 </p>
 
-## About Laravel
+<p align="center">
+    <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel">
+    <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
+    <img src="https://img.shields.io/badge/Livewire-4-FB70A9?style=flat-square&logo=livewire&logoColor=white" alt="Livewire">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+    <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+    <img src="https://img.shields.io/badge/Status-In_Development-orange?style=flat-square" alt="Project Status">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## About Food Ordering System
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Food Ordering System is a web-based platform designed for restaurants, food delivery businesses, and takeaway services.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The platform allows customers to browse food menus, add products to their shopping cart, place orders, make manual payments, and track their order status without requiring account registration.
 
-## Learning Laravel
+Business owners can manage orders, products, categories, pricing, promotions, payment methods, delivery areas, and website content through a centralized admin panel.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The system operates independently without requiring third-party ordering platforms, payment gateway integration, or commission fees per order.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Planned Features
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Customer Website
 
-## Agentic Development
+- Responsive website for desktop and mobile devices.
+- Food menu and product categories.
+- Product details, images, variations, and pricing.
+- Promotional banners and special offers.
+- Shopping cart and guest checkout.
+- Delivery and self-pickup options.
+- Automatic delivery fee calculation.
+- Manual bank transfer and QR code payments.
+- Payment receipt upload.
+- Secure order tracking without login.
+- Business information and operating hours.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Admin Panel
+
+- Secure admin authentication.
+- Dashboard and sales overview.
+- Order management.
+- Manual payment verification.
+- Order status management.
+- Product and category management.
+- Product image and price management.
+- Product availability and sold-out management.
+- Promotion management.
+- Delivery area and fee management.
+- Payment method configuration.
+- Website and business settings.
+- Sales reports.
+
+## Customer Order Flow
+
+Browse Menu → Select Products → Shopping Cart → Checkout → Delivery Information → Manual Payment → Upload Payment Receipt → Submit Order → Payment Verification → Order Processing → Order Completion.
+
+Customers are not required to register or log in. Each order is assigned a unique order number and secure tracking token.
+
+## Order Status
+
+- Pending
+- Confirmed
+- Preparing
+- Out for Delivery
+- Ready for Pickup
+- Completed
+- Cancelled
+
+## Payment Status
+
+- Pending Verification
+- Paid
+- Rejected
+- Refunded
+
+Payment status and order status are managed independently.
+
+## Technology Stack
+
+| Technology | Description |
+|---|---|
+| Laravel 13 | Full-stack application framework |
+| PHP 8.4 | Backend programming language |
+| Blade | Frontend template engine |
+| Livewire 4 | Dynamic frontend components |
+| Alpine.js | Client-side interactions |
+| Tailwind CSS 4 | User interface styling |
+| PostgreSQL 17 | Relational database |
+| Vite | Frontend asset management |
+| Composer | PHP dependency management |
+| Node.js 22 | Frontend development environment |
+| Git | Version control |
+
+## System Architecture
+
+The application follows a Laravel Monolithic Architecture, where both the customer website and admin panel are maintained within a single Laravel application.
+
+- **Frontend:** Blade, Livewire, Alpine.js and Tailwind CSS.
+- **Backend:** Laravel Controllers, Models, Services and Middleware.
+- **Database:** PostgreSQL.
+- **Authentication:** Laravel Session Authentication.
+- **File Storage:** Laravel Storage.
+- **Customer Checkout:** Guest Checkout.
+
+## Local Development Environment
+
+| Software | Version |
+|---|---|
+| Laragon | 6.0 |
+| PHP | 8.4.28 |
+| Laravel | 13.45.0 |
+| Livewire | 4.4.11 |
+| Composer | 2.11.3 |
+| Node.js | 22.23.5 |
+| NPM | 10.9.9 |
+| PostgreSQL | 17.12 |
+| Database Management | Beekeeper Studio |
+| Code Editor | Visual Studio Code |
+
+## Installation
+
+Clone the repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd food_ordering
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Install dependencies:
 
-## Contributing
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Configure the environment:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Configure the PostgreSQL database connection in the `.env` file:
 
-## Security Vulnerabilities
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=food_ordering
+DB_USERNAME=postgres
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Run database migrations:
+
+```bash
+php artisan migrate
+```
+
+Create the storage symbolic link:
+
+```bash
+php artisan storage:link
+```
+
+Start the development server:
+
+```bash
+php artisan serve
+```
+
+Start Vite in a separate terminal:
+
+```bash
+npm run dev
+```
+
+For Laragon users, the application can also be accessed through the configured local virtual host.
+
+## Production Environment
+
+| Component | Configuration |
+|---|---|
+| Hosting | Hostinger VPS KVM 2 |
+| Operating System | Ubuntu |
+| Server Management | aaPanel |
+| Web Server | Nginx |
+| PHP Runtime | PHP-FPM |
+| Database | PostgreSQL |
+| DNS Management | Cloudflare |
+| SSL Certificate | Let's Encrypt |
+
+## Development Roadmap
+
+- [x] Local development environment setup
+- [x] Laravel project initialization
+- [x] PostgreSQL database connection
+- [x] Livewire installation
+- [x] Tailwind CSS and Vite configuration
+- [ ] Database design
+- [ ] Admin authentication
+- [ ] Admin dashboard
+- [ ] Category management
+- [ ] Product management
+- [ ] Promotion management
+- [ ] Business settings
+- [ ] Delivery settings
+- [ ] Payment settings
+- [ ] Customer website
+- [ ] Shopping cart
+- [ ] Guest checkout
+- [ ] Order management
+- [ ] Order tracking
+- [ ] Sales reports
+- [ ] Security testing
+- [ ] Production deployment
+
+## Project Status
+
+This project is currently under active development.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# food_ordering
+This application is a private project. Third-party frameworks and dependencies remain subject to their respective licenses.
