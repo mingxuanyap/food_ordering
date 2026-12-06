@@ -10,7 +10,7 @@
             Welcome, {{ auth()->user()->name }}
         </h2>
 
-        <p class="mt-1 text-sm text-slate-500">
+        <p class="mt-1 text-sm text-muted">
             Here's your business overview.
         </p>
 
@@ -19,9 +19,9 @@
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
 
         @foreach ([['label' => "Today's Sales", 'value' => 'RM0.00'], ['label' => 'Total Orders', 'value' => '0'], ['label' => 'Pending Orders', 'value' => '0'], ['label' => 'Completed Orders', 'value' => '0']] as $stat)
-            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="rounded-xl border border-border bg-surface p-4 shadow-sm">
 
-                <p class="text-xs text-slate-500 sm:text-sm">
+                <p class="text-xs text-muted sm:text-sm">
                     {{ $stat['label'] }}
                 </p>
 
@@ -34,9 +34,9 @@
 
     </div>
 
-    <section class="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <section class="mt-6 rounded-xl border border-border bg-surface shadow-sm">
 
-        <div class="border-b border-slate-200 p-4">
+        <div class="border-b border-border p-4">
 
             <h3 class="font-semibold">
                 Recent Orders
@@ -46,7 +46,7 @@
 
         <div class="px-4 py-12 text-center">
 
-            <p class="text-sm text-slate-500">
+            <p class="text-sm text-muted">
                 No orders yet.
             </p>
 

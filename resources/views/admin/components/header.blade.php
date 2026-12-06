@@ -1,39 +1,129 @@
-<header class="sticky top-0 z-30 border-b border-slate-200 bg-white">
+<header class="admin-header sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur">
 
-    <div class="flex h-16 items-center justify-between px-4 sm:px-6">
+    <div class="admin-header-inner flex h-full items-center justify-between gap-3 px-4 lg:px-8">
 
-        <div class="flex items-center gap-3">
+        <div class="flex min-w-0 items-center gap-3">
 
-            <button type="button" aria-label="Open navigation" @click="sidebarOpen = true"
-                class="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-slate-100 lg:hidden">
+            <x-ui.button variant="ghost" @click="sidebarOpen = true" class="lg:hidden" aria-label="Open navigation">
 
-                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <x-ui.icon name="menu" :size="22" class="ui-icon" />
 
-            </button>
+            </x-ui.button>
 
-            <h1 class="text-lg font-semibold">
-                @yield('title', 'Dashboard')
-            </h1>
+            <div class="min-w-0">
+
+                <p class="text-[11px] text-muted">
+                    Workspace
+                </p>
+
+                <h1 class="truncate text-base font-semibold">
+
+                    @yield('title', 'Overview')
+
+                </h1>
+
+            </div>
 
         </div>
 
-        <div class="flex items-center gap-3">
+        <div x-data="{ accountOpen: false }" @click.outside="accountOpen = false" @keydown.escape.window="accountOpen = false"
+            class="relative shrink-0">
 
-            <div class="hidden text-right sm:block">
-                <p class="text-sm font-medium">
+            {{-- Account Trigger --}}
+            <button type="button" @click="accountOpen = !accountOpen" :aria-expanded="accountOpen.toString()"
+                aria-label="Account menu"
+                class="flex min-h-11 items-center gap-2 rounded-ui-md p-1.5
+               transition-colors hover:bg-surface-hover">
+
+                {{-- Avatar --}}
+                <div
+                    class="flex h-9 w-9 shrink-0 items-center justify-center
+                    rounded-full bg-primary text-sm font-semibold
+                    text-primary-foreground">
+
+                    {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+
+                </div>
+
+                {{-- Username --}}
+                <span class="hidden max-w-32 truncate text-sm font-medium sm:block">
+
                     {{ auth()->user()->name }}
-                </p>
 
-                <p class="text-xs text-slate-500">
-                    Administrator
-                </p>
-            </div>
+                </span>
 
-            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 font-semibold text-white">
+                <x-ui.icon name="chevrons-up-down" :size="15" class="ui-icon hidden text-muted sm:inline-flex" />
 
-                {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+            </button>
+
+            {{-- Dropdown --}}
+            <div x-cloak x-show="accountOpen" x-transition.origin.top.right
+                class="absolute right-0 top-full z-50 mt-2
+               w-64 max-w-[calc(100vw-2rem)]
+               rounded-ui-md border border-border
+               bg-surface p-1.5 shadow-ui-lg">
+
+                {{-- Account Information --}}
+                <div class="flex items-center gap-3 px-2.5 py-3">
+
+                    <div
+                        class="flex h-10 w-10 shrink-0 items-center
+                        justify-center rounded-full bg-primary
+                        font-semibold text-primary-foreground">
+
+                        {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+
+                        <p class="truncate text-sm font-semibold">
+                            {{ auth()->user()->name }}
+                        </p>
+
+                        <p class="mt-0.5 truncate text-xs text-muted">
+                            {{ auth()->user()->email }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="my-1 border-t border-border"></div>
+
+                {{-- Change Password --}}
+                <a href="{{ route('admin.account.change-password') }}" @click="accountOpen = false"
+                    class="flex min-h-11 items-center gap-3 rounded-ui-sm
+                   px-3 py-2 text-sm text-foreground
+                   transition-colors hover:bg-surface-hover">
+
+                    <x-ui.icon name="key-round" :size="18" class="ui-icon text-muted" />
+
+                    <span class="flex-1">
+                        Change password
+                    </span>
+
+                    <x-ui.icon name="chevron-right" :size="14" class="ui-icon text-muted" />
+
+                </a>
+
+                {{-- Sign Out --}}
+                <form method="POST" action="{{ route('admin.logout') }}">
+
+                    @csrf
+
+                    <button type="submit"
+                        class="flex min-h-11 w-full items-center gap-3
+                       rounded-ui-sm px-3 py-2 text-left text-sm
+                       text-danger transition-colors hover:bg-danger-light">
+
+                        <x-ui.icon name="log-out" :size="18" class="ui-icon" />
+
+                        Sign out
+
+                    </button>
+
+                </form>
 
             </div>
 

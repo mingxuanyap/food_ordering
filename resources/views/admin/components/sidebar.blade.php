@@ -1,73 +1,170 @@
 {{-- Mobile Overlay --}}
 <div x-cloak x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false"
-    class="fixed inset-0 z-40 bg-black/50 lg:hidden">
+    class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden">
 </div>
 
-<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'" @keydown.escape.window="sidebarOpen = false"
-    class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 text-white transition-transform duration-200 lg:translate-x-0">
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    class="admin-sidebar fixed inset-y-0 left-0 z-50
+           flex flex-col border-r border-sidebar-border           bg-sidebar text-sidebar-foreground
+           transition-transform duration-200 lg:translate-x-0">
 
-    <div class="flex h-16 items-center justify-between border-b border-slate-800 px-5">
+    <div
+        class="flex h-[var(--admin-header-height)] shrink-0
+            items-center gap-3 border-b
+            border-sidebar-border px-5">
 
-        <div>
-            <h2 class="font-bold">Food Ordering</h2>
-            <p class="text-xs text-slate-400">Admin Panel</p>
+        <div
+            class="flex h-11 w-11 shrink-0 items-center
+                justify-center rounded-ui-md
+                bg-sidebar-active text-sidebar-heading">
+
+            <x-ui.icon name="utensils" :size="22" class="ui-icon" />
+
         </div>
 
-        <button type="button" aria-label="Close navigation" @click="sidebarOpen = false"
-            class="h-11 w-11 text-xl lg:hidden">
-            &times;
+        <div class="min-w-0 flex-1">
+
+            <h2 class="truncate text-sm font-bold text-sidebar-heading">
+                {{ config('app.name') }}
+            </h2>
+
+            <p class="mt-1 text-[11px] text-sidebar-muted">
+                Business Management
+            </p>
+
+        </div>
+
+        <button type="button" @click="sidebarOpen = false" aria-label="Close navigation"
+            class="flex h-11 w-11 items-center justify-center
+               rounded-ui-sm text-sidebar-muted
+               hover:bg-sidebar-hover lg:hidden">
+
+            <x-ui.icon name="x" :size="20" class="ui-icon" />
+
         </button>
 
     </div>
 
-    <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+    <nav class="min-h-0 flex-1 overflow-y-auto px-3 py-5">
 
-        <p class="px-3 pb-2 pt-3 text-xs font-semibold uppercase text-slate-400">
-            General
-        </p>
+        @foreach (config('admin_navigation') as $group => $items)
+            @php
+                $groupKey = 'admin-sidebar-' . \Illuminate\Support\Str::slug($group);
 
-        <a href="{{ route('admin.dashboard') }}"
-            class="block rounded-lg px-4 py-3 text-sm
-           {{ request()->routeIs('admin.dashboard') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-800' }}">
+                $groupActive = collect($items)->contains(fn($item) => request()->routeIs($item['route']));
+            @endphp
 
-            Dashboard
+            <div x-data="{ expanded: true }" x-init="expanded = {{ $groupActive ? 'true' : 'false' }} ||
+                localStorage.getItem('{{ $groupKey }}') !== 'false';
+            
+            $watch('expanded', value => {
+                localStorage.setItem('{{ $groupKey }}', String(value));
+            });" class="mb-1 last:mb-0">
 
-        </a>
+                {{-- Group Header --}}
+                <button type="button" @click="expanded = !expanded" :aria-expanded="expanded.toString()"
+                    aria-controls="{{ $groupKey }}-items"
+                    class="flex min-h-9 w-full items-center
+                            justify-between gap-2 rounded-ui-sm
+                            px-3 py-2 text-left
+                            text-sidebar-group-foreground transition-colors
+                            hover:bg-sidebar-hover">
 
-        <p class="px-3 pb-2 pt-6 text-xs font-semibold uppercase text-slate-400">
-            Management
-        </p>
+                    <span class="text-xs font-semibold uppercase tracking-wider">
 
-        @foreach (['Orders', 'Products', 'Categories', 'Promotions', 'Delivery', 'Payment Methods', 'Sales Reports', 'Settings'] as $menu)
-            <span class="block rounded-lg px-4 py-3 text-sm text-slate-500">
-                {{ $menu }}
-            </span>
+                        {{ $group }}
+
+                    </span>
+
+                    <span :class="expanded ? 'rotate-0' : '-rotate-90'" class="transition-transform duration-200">
+
+                        <x-ui.icon name="chevron-down" :size="15" class="ui-icon" />
+
+                    </span>
+
+                </button>
+
+                {{-- Group Items --}}
+                <div id="{{ $groupKey }}-items" x-cloak x-show="expanded" x-transition.opacity.duration.150ms
+                    class="space-y-1">
+
+                    @foreach ($items as $item)
+                        @php
+                            $exists = \Illuminate\Support\Facades\Route::has($item['route']);
+
+                            $active = $exists && request()->routeIs($item['route']);
+                        @endphp
+
+                        @if ($exists)
+                            <a href="{{ route($item['route']) }}" @click="sidebarOpen = false"
+                                @class([
+                                    'relative flex min-h-11 lg:min-h-9 items-center gap-2.5',
+                                    'rounded-ui-sm px-3 py-1.5 text-sm',
+                                    'transition-colors',
+                                
+                                    'bg-sidebar-active font-semibold text-sidebar-active-foreground' => $active,
+                                
+                                    'text-sidebar-foreground hover:bg-sidebar-hover hover:text-sidebar-heading' => !$active,
+                                ])
+                                @if ($active) aria-current="page" @endif>
+
+                                <x-ui.icon :name="$item['icon']" :size="19"
+                                    class="ui-icon {{ $active ? 'text-sidebar-active-foreground' : 'text-sidebar-muted' }}" />
+
+                                <span class="flex-1">
+                                    {{ $item['label'] }}
+                                </span>
+
+                                @if ($active)
+                                    <span
+                                        class="h-5 w-1 rounded-full
+                                             bg-sidebar-indicator">
+                                    </span>
+                                @endif
+
+                            </a>
+                        @else
+                            {{-- Module Under Development --}}
+                            <div aria-disabled="true" title="Coming soon"
+                                class="flex min-h-11 lg:min-h-9 cursor-not-allowed
+                                   items-center gap-2.5 rounded-ui-sm
+                                   px-3 py-1.5 text-sm
+                                   text-sidebar-disabled">
+
+                                <x-ui.icon :name="$item['icon']" :size="19" class="ui-icon" />
+
+                                <span class="flex-1">
+                                    {{ $item['label'] }}
+                                </span>
+
+                            </div>
+                        @endif
+                    @endforeach
+
+                </div>
+
+            </div>
         @endforeach
-
-        <p class="px-3 pb-2 pt-6 text-xs font-semibold uppercase text-slate-400">
-            Account
-        </p>
-
-        <a href="{{ route('admin.account.change-password') }}"
-            class="block rounded-lg px-4 py-3 text-sm {{ request()->routeIs('admin.account.*') ? 'bg-slate-700 text-white' : 'text-slate-300 hover:bg-slate-800' }}">
-
-            Change Password
-        </a>
 
     </nav>
 
-    <div class="border-t border-slate-800 p-3">
+    <div class="border-t border-sidebar-border p-3">
 
-        <form method="POST" action="{{ route('admin.logout') }}">
-            @csrf
+        <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer"
+            class="flex min-h-12 items-center gap-3
+               rounded-ui-sm px-3 py-2 text-sm
+               text-sidebar-foreground transition-colors
+               hover:bg-sidebar-hover hover:text-sidebar-heading">
 
-            <button type="submit"
-                class="w-full rounded-lg bg-slate-800 px-4 py-3 text-left text-sm text-red-400 hover:bg-slate-700">
+            <x-ui.icon name="external-link" :size="18" class="ui-icon text-sidebar-muted" />
 
-                Logout
+            <span class="flex-1">
+                View Website
+            </span>
 
-            </button>
-        </form>
+            <x-ui.icon name="chevron-right" :size="14" class="ui-icon text-sidebar-muted" />
+
+        </a>
 
     </div>
 

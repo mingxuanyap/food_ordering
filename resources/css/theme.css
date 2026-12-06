@@ -1,0 +1,128 @@
+:root {
+    /* Brand Colors */
+    --theme-primary: #0f172a;
+    --theme-primary-hover: #334155;
+    --theme-primary-light: #e2e8f0;
+    --theme-primary-foreground: #ffffff;
+
+    --theme-secondary: #64748b;
+    --theme-accent: #f59e0b;
+
+    /* Background Colors */
+    --theme-page: #f8fafc;
+    --theme-surface: #ffffff;
+    --theme-surface-hover: #f1f5f9;
+
+    /* Text Colors */
+    --theme-foreground: #0f172a;
+    --theme-muted: #64748b;
+
+    /* Border Colors */
+    --theme-border: #e2e8f0;
+    --theme-input-border: #cbd5e1;
+
+    /* Sidebar Colors */
+    --theme-sidebar: #182230;
+    --theme-sidebar-foreground: #e2e8f0;
+    --theme-sidebar-muted: #b5c2d1;
+    --theme-sidebar-hover: #253244;
+    --theme-sidebar-active: #344256;
+    --theme-sidebar-danger: #f87171;
+
+    /* Additional Sidebar Colors */
+    --theme-sidebar-border: #344256;
+    --theme-sidebar-heading: #ffffff;
+    --theme-sidebar-active-foreground: #ffffff;
+    --theme-sidebar-indicator: #e2e8f0;
+    --theme-sidebar-disabled: #a4b2c3;
+
+    --theme-sidebar-group-foreground: #cbd5e1;
+
+    /* Status Colors */
+    --theme-success: #15803d;
+    --theme-success-light: #f0fdf4;
+
+    --theme-danger: #dc2626;
+    --theme-danger-light: #fef2f2;
+
+    --theme-warning: #b45309;
+    --theme-warning-light: #fffbeb;
+
+    --theme-info: #2563eb;
+    --theme-info-light: #eff6ff;
+
+    /* Layout */
+    --admin-sidebar-width: 260px;
+    --admin-header-height: 72px;
+    --admin-mobile-nav-height: 72px;
+    --admin-content-max-width: 1440px;
+
+    /* Border Radius */
+    --ui-radius-sm: 8px;
+    --ui-radius-md: 12px;
+    --ui-radius-lg: 16px;
+    --ui-radius-xl: 24px;
+
+    /* Shadows */
+    --ui-shadow-sm: 0 1px 2px rgb(0 0 0 / 4%);
+    --ui-shadow-md: 0 4px 16px rgb(0 0 0 / 6%);
+    --ui-shadow-lg: 0 12px 32px rgb(0 0 0 / 8%);
+
+    /* Transition */
+    --ui-transition: 180ms ease;
+}
+
+@theme inline {
+    --color-primary: var(--theme-primary);
+    --color-primary-hover: var(--theme-primary-hover);
+    --color-primary-light: var(--theme-primary-light);
+    --color-primary-foreground: var(--theme-primary-foreground);
+
+    --color-secondary: var(--theme-secondary);
+    --color-accent: var(--theme-accent);
+
+    --color-page: var(--theme-page);
+    --color-surface: var(--theme-surface);
+    --color-surface-hover: var(--theme-surface-hover);
+
+    --color-foreground: var(--theme-foreground);
+    --color-muted: var(--theme-muted);
+
+    --color-border: var(--theme-border);
+    --color-input-border: var(--theme-input-border);
+
+    --color-sidebar: var(--theme-sidebar);
+    --color-sidebar-foreground: var(--theme-sidebar-foreground);
+    --color-sidebar-muted: var(--theme-sidebar-muted);
+    --color-sidebar-hover: var(--theme-sidebar-hover);
+    --color-sidebar-active: var(--theme-sidebar-active);
+    --color-sidebar-danger: var(--theme-sidebar-danger);
+    --color-sidebar-border: var(--theme-sidebar-border);
+    --color-sidebar-heading: var(--theme-sidebar-heading);
+    --color-sidebar-active-foreground: var(--theme-sidebar-active-foreground);
+    --color-sidebar-indicator: var(--theme-sidebar-indicator);
+    --color-sidebar-disabled: var(--theme-sidebar-disabled);
+
+    --color-sidebar-group-foreground: var(--theme-sidebar-group-foreground);
+
+    --color-success: var(--theme-success);
+    --color-success-light: var(--theme-success-light);
+
+    --color-danger: var(--theme-danger);
+    --color-danger-light: var(--theme-danger-light);
+
+    --color-warning: var(--theme-warning);
+    --color-warning-light: var(--theme-warning-light);
+
+    --color-info: var(--theme-info);
+    --color-info-light: var(--theme-info-light);
+
+    --radius-ui-sm: var(--ui-radius-sm);
+    --radius-ui-md: var(--ui-radius-md);
+    --radius-ui-lg: var(--ui-radius-lg);
+    --radius-ui-xl: var(--ui-radius-xl);
+
+    --shadow-ui-sm: var(--ui-shadow-sm);
+    --shadow-ui-md: var(--ui-shadow-md);
+    --shadow-ui-lg: var(--ui-shadow-lg);
+}

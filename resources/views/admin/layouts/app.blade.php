@@ -11,17 +11,17 @@
     @livewireStyles
 </head>
 
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="bg-page text-foreground antialiased">
 
-    <div x-data="{ sidebarOpen: false }" class="min-h-screen">
+    <div x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false" class="admin-shell">
 
         @include('admin.components.sidebar')
 
-        <div class="min-w-0 lg:pl-64">
+        <div class="admin-main min-w-0">
 
             @include('admin.components.header')
 
-            <main class="px-4 py-5 pb-24 sm:px-6 lg:pb-6">
+            <main class="admin-content">
 
                 @yield('content')
 
